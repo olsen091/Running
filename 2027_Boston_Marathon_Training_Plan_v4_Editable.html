@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   2027 Boston Marathon &mdash; Editable 18-Week Training Plan &middot; Chris Olsen
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+  <style>
+   :root {
+ --blue:#0D4EA6; --yellow:#FFCB05; --gold:#C8960C; --bg:#F4F2EF; --border:#E0DBD3; --muted:#6B7280; --text:#1A1A1A;
+ --c-aerobic-bg:#FFFFFF; --c-aerobic-bd:#D1D5DB; --c-aerobic-tx:#374151;
+ --c-long-bg:#F0FDF4; --c-long-bd:#86EFAC; --c-long-tx:#166534;
+ --c-mp-bg:#EFF6FF; --c-mp-bd:#93C5FD; --c-mp-tx:#1D4ED8;
+ --c-workout-bg:#FFFBEB; --c-workout-bd:#FCD34D; --c-workout-tx:#92400E;
+ --c-recovery-bg:#F0F9FF; --c-recovery-bd:#BAE6FD; --c-recovery-tx:#0369A1;
+ --c-rest-bg:#F9FAFB; --c-rest-bd:#E5E7EB; --c-rest-tx:#9CA3AF;
+ --c-double-bg:#FFFAF0; --c-double-bd:#FCD34D; --c-double-tx:#78350F;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+.hero{background:var(--blue);padding:44px 48px 38px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 380px 300px at 94% -8%,rgba(255,203,5,.22),transparent 65%),radial-gradient(ellipse 320px 260px at 4% 105%,rgba(13,78,166,.45),transparent 65%);pointer-events:none}
+.hero-inner,.result-inner,.paces-inner,.legend-inner{max-width:1320px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow);margin-bottom:10px}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,8vw,96px);line-height:.9;color:#fff;letter-spacing:.025em;margin-bottom:22px}
+.hero-title em{color:var(--yellow);font-style:normal}
+.hero-stats{display:flex;gap:0;flex-wrap:wrap}
+.hstat{padding:0 28px 0 0;margin-right:28px;border-right:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;gap:2px}
+.hstat:last-child{border:0}
+.hstat-lbl{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.48)}
+.hstat-val{font-family:'Bebas Neue',sans-serif;font-size:30px;color:#fff;letter-spacing:.04em;line-height:1.05}
+.hstat-val.gold{color:var(--yellow)}
+.result-banner{background:linear-gradient(90deg,#0a3d82 0%,var(--blue) 50%,#0a3d82 100%);border-top:3px solid var(--yellow);border-bottom:3px solid var(--yellow);padding:12px 48px}
+.result-inner{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.result-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow)}
+.result-time{font-family:'Bebas Neue',sans-serif;font-size:36px;color:#fff;letter-spacing:.04em;line-height:1}
+.result-note{font-size:13px;color:rgba(255,255,255,.7);font-style:italic}
+.result-chip{margin-left:auto;background:rgba(255,203,5,.15);border:1px solid rgba(255,203,5,.4);border-radius:6px;padding:5px 14px;font-family:'DM Mono',monospace;font-size:11px;color:var(--yellow)}
+.paces-bar{background:#0a3d82}
+.paces-inner{display:flex;overflow-x:auto}
+.pace-cell{flex:1;min-width:130px;padding:12px 18px;border-right:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;gap:1px}
+.pace-cell:last-child{border:0}
+.pace-zone{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.pace-val{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff;letter-spacing:.04em;line-height:1}
+.legend-bar{background:#072d6e;padding:8px 48px}
+.legend-inner{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.leg{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,.7)}
+.leg-sw{width:13px;height:13px;border-radius:3px;flex-shrink:0}
+.main{max-width:1320px;margin:0 auto;padding:28px 48px 64px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+thead th{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:7px 5px 9px;border-bottom:2px solid var(--border);background:var(--bg);text-align:center;position:sticky;top:0;z-index:20}
+thead th:first-child{text-align:left}
+tr.phase-div td{background:var(--blue);color:rgba(255,255,255,.8);font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px;font-weight:500}
+tr.week-row td{padding:6px 4px;border-bottom:1px solid var(--border);vertical-align:top}
+.wmeta{min-width:75px}
+.wnum{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--blue);line-height:1;display:block}
+.wdate{font-family:'DM Mono',monospace;font-size:8.5px;color:var(--muted);display:block;margin-top:2px}
+.wbadge{display:inline-block;margin-top:4px;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.08em;text-transform:uppercase;padding:2px 5px;border-radius:3px;font-weight:600}
+.b-peak{background:#FEE2E2;color:#B91C1C} .b-recovery{background:#EFF6FF;color:#1D4ED8} .b-taper{background:#F5F3FF;color:#6D28D9}
+.dc{border-radius:7px;padding:6px 4px 5px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:transform .1s,box-shadow .1s;cursor:help}
+.dc:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.09)}
+.dc-date{font-family:'DM Mono',monospace;font-size:8px;opacity:.5}
+.dc-name{font-size:10px;font-weight:600;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+.dc-miles{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.03em;line-height:1}
+.dc-miles.zero{opacity:.35;font-size:15px}
+.dc-stack{display:grid;gap:3px}
+.dc-stack .dc{min-height:62px;padding:4px 3px}
+.dc-stack .dc-name{font-size:9px}
+.dc-stack .dc-miles{font-size:18px}
+.t-aerobic{background:var(--c-aerobic-bg);border:1px solid var(--c-aerobic-bd);color:var(--c-aerobic-tx)}
+.t-long{background:var(--c-long-bg);border:1px solid var(--c-long-bd);color:var(--c-long-tx)}
+.t-mp{background:var(--c-mp-bg);border:1.5px solid var(--c-mp-bd);color:var(--c-mp-tx)}
+.t-workout{background:var(--c-workout-bg);border:1px solid var(--c-workout-bd);color:var(--c-workout-tx)}
+.t-recovery{background:var(--c-recovery-bg);border:1px solid var(--c-recovery-bd);color:var(--c-recovery-tx)}
+.t-rest{background:var(--c-rest-bg);border:1px solid var(--c-rest-bd);color:var(--c-rest-tx)}
+.t-double{background:var(--c-double-bg);border:1px solid var(--c-double-bd);color:var(--c-double-tx)}
+.t-hill{background:#FFF7ED;border:1px solid #FDBA74;color:#9A3412}
+.t-workout.t-hill{background:#FFF7ED;border-color:#FDBA74;color:#9A3412}
+.t-mp .dc-name{font-weight:700}
+.t-rest .dc-name{font-weight:500}
+.tot-cell{text-align:center}
+.tot{display:inline-flex;flex-direction:column;align-items:center;padding:6px 7px;border-radius:7px;background:var(--blue);color:#fff;min-width:43px}
+.tot.peak{background:#B91C1C} .tot.taper{background:#6D28D9} .tot.recovery{background:#2563EB}
+.tot-num{font-family:'Bebas Neue',sans-serif;font-size:25px;line-height:1}
+.tot-lbl{font-family:'DM Mono',monospace;font-size:7.5px;letter-spacing:.12em;opacity:.7;text-transform:uppercase}
+.notes{margin-top:28px;background:var(--blue);border-radius:10px;padding:22px 28px;color:rgba(255,255,255,.76);font-size:12.5px;line-height:1.7}
+.notes strong{color:#fff}
+.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 30px;margin-top:12px}
+.notes-grid>div{padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.13)}
+.race-card{margin-top:22px;background:#FEFCE8;border-top:3px solid #C8960C;padding:18px 26px;display:flex;align-items:center;gap:24px}
+.race-title{font-family:'Bebas Neue',sans-serif;font-size:30px;color:#78350F}
+.race-date{font-family:'DM Mono',monospace;font-size:10px;color:#78350F}
+.race-target{margin-left:auto;text-align:right;font-family:'Bebas Neue',sans-serif;font-size:38px;color:#78350F}
+.race-target small{display:block;font:9px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.foot{font-size:11px;color:var(--muted);margin-top:18px;line-height:1.6}
+@media(max-width:900px){.hero,.legend-bar,.main,.result-banner{padding-left:14px;padding-right:14px}.paces-inner{padding:0 14px}.notes-grid{grid-template-columns:1fr}.main{overflow-x:auto}table{min-width:950px}.hero{padding-top:32px}.hstat{margin:0 15px 10px 0;padding-right:15px}}
+@media print{body{background:#fff}.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.main{padding:18px 0}thead th{position:static}.dc,.tot,.phase-div td,.notes,.paces-bar,.legend-bar,.result-banner{print-color-adjust:exact;-webkit-print-color-adjust:exact}.week-row{break-inside:avoid}}
+   /* Editable seven-day schedule layout */
+.wmeta{width:82px}
+.week-row td{padding-left:3px;padding-right:3px}
+.dc{min-height:76px}
+@media(max-width:900px){table{min-width:1120px}}
+  </style>
+ </head>
+ <body>
+  <div class="hero">
+   <div class="hero-inner">
+    <div class="eyebrow">
+     18-Week Training Plan &middot; Boston, MA &middot; April 19, 2027
+    </div>
+    <div class="hero-title">
+     2027&nbsp;
+     <em>
+      Boston
+     </em>
+     <br/>
+     Marathon
+    </div>
+    <div class="hero-stats">
+     <div class="hstat">
+      <span class="hstat-lbl">
+       Goal Time
+      </span>
+      <span class="hstat-val gold">
+       2:56:00
+      </span>
+     </div>
+     <div class="hstat">
+      <span class="hstat-lbl">
+       Marathon Pace
+      </span>
+      <span class="hstat-val">
+       6:43 / mi
+      </span>
+     </div>
+     <div class="hstat">
+      <span class="hstat-lbl">
+       Plan Start
+      </span>
+      <span class="hstat-val">
+       Dec 14
+      </span>
+     </div>
+     <div class="hstat">
+      <span class="hstat-lbl">
+       Peak Week
+      </span>
+      <span class="hstat-val">
+       76 mi
+      </span>
+     </div>
+     <div class="hstat">
+      <span class="hstat-lbl">
+       Recent PR
+      </span>
+      <span class="hstat-val">
+       2:58:21
+      </span>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="result-banner">
+   <div class="result-inner">
+    <span class="result-label">
+     Race Goal
+    </span>
+    <span class="result-time">
+     2:55&ndash;2:57
+    </span>
+    <span class="result-note">
+     Boston Marathon &middot; Hopkinton to Boylston Street &middot; Monday, April 19, 2027
+    </span>
+    <span class="result-chip">
+     26.2 mi
+    </span>
+   </div>
+  </div>
+  <div class="paces-bar">
+   <div class="paces-inner">
+    <div class="pace-cell">
+     <span class="pace-zone">
+      Marathon Pace
+     </span>
+     <span class="pace-val">
+      6:40&ndash;6:48
+     </span>
+    </div>
+    <div class="pace-cell">
+     <span class="pace-zone">
+      Threshold / LT
+     </span>
+     <span class="pace-val">
+      6:02&ndash;6:12
+     </span>
+    </div>
+    <div class="pace-cell">
+     <span class="pace-zone">
+      General Aerobic
+     </span>
+     <span class="pace-val">
+      7:10&ndash;7:35
+     </span>
+    </div>
+    <div class="pace-cell">
+     <span class="pace-zone">
+      Easy
+     </span>
+     <span class="pace-val">
+      7:35&ndash;8:15
+     </span>
+    </div>
+    <div class="pace-cell">
+     <span class="pace-zone">
+      Recovery
+     </span>
+     <span class="pace-val">
+      8:15&ndash;9:00
+     </span>
+    </div>
+    <div class="pace-cell">
+     <span class="pace-zone">
+      10K Effort
+     </span>
+     <span class="pace-val">
+      5:48&ndash;5:58
+     </span>
+    </div>
+   </div>
+  </div>
+  <div class="legend-bar">
+   <div class="legend-inner">
+    <div class="leg">
+     <span class="leg-sw" style="background:#F0FDF4;border:1px solid #86EFAC">
+     </span>
+     Long Run
+    </div>
+    <div class="leg">
+     <span class="leg-sw" style="background:#EFF6FF;border:1px solid #93C5FD">
+     </span>
+     Long + MP Segments
+    </div>
+    <div class="leg">
+     <span class="leg-sw" style="background:#FFFBEB;border:1px solid #FCD34D">
+     </span>
+     Club Workout
+    </div>
+    <div class="leg">
+     <span class="leg-sw" style="background:#F0F9FF;border:1px solid #BAE6FD">
+     </span>
+     Recovery / Easy
+    </div>
+    <div class="leg">
+     <span class="leg-sw" style="background:#fff;border:1px solid #D1D5DB">
+     </span>
+     Aerobic
+    </div>
+    <div class="leg">
+     <span class="leg-sw" style="background:#FFFAF0;border:1px solid #FCD34D">
+     </span>
+     Double Day
+    </div>
+    <div class="leg">
+     <span class="leg-sw" style="background:#F9FAFB;border:1px solid #E5E7EB">
+     </span>
+     Rest / No Run
+    </div>
+   </div>
+  </div>
+  <div class="main">
+   <table>
+    <thead>
+     <tr>
+      <th style="width:82px;text-align:left">
+       Week
+      </th>
+      <th>
+       Monday
+      </th>
+      <th>
+       Tuesday
+      </th>
+      <th>
+       Wednesday
+      </th>
+      <th>
+       Thursday
+      </th>
+      <th>
+       Friday
+      </th>
+      <th>
+       Saturday
+      </th>
+      <th>
+       Sunday
+      </th>
+      <th style="width:54px">
+       Total
+      </th>
+     </tr>
+    </thead>
+    <tbody id="training-plan-body">
+    </tbody>
+   </table>
+   <div class="race-card">
+    <div>
+     <div class="race-title">
+      &starf; Race Day &middot; Boston Marathon
+     </div>
+     <div class="race-date">
+      Monday, April 19, 2027 &middot; Hopkinton to Boylston Street &middot; 26.2 miles
+     </div>
+    </div>
+    <div class="race-target">
+     <small>
+      Goal Finish
+     </small>
+     2:56:00
+    </div>
+   </div>
+   <div class="notes">
+    <strong>
+     Plan Structure &amp; Key Training Notes
+    </strong>
+    <div class="notes-grid">
+     <div>
+      <strong>
+       Weekly Rhythm
+      </strong>
+      &mdash; Monday aerobic medium-long &middot; Tuesday easy &middot; Wednesday MCR Club &middot; Thursday easy &middot; Friday easy &middot; Saturday long run &middot; Sunday off from March through race week.
+     </div>
+     <div>
+      <strong>
+       December
+      </strong>
+      &mdash; No Wednesday afternoon doubles in December. The opening three weeks are reduced accordingly; no mileage has been added elsewhere to replace those doubles.
+     </div>
+     <div>
+      <strong>
+       January&ndash;February Doubles
+      </strong>
+      &mdash; Wednesday MCR Club remains the primary session. January and February retain an optional 4&ndash;5 mile easy afternoon double; skip it if fatigue is building.
+     </div>
+     <div>
+      <strong>
+       March Schedule Change
+      </strong>
+      &mdash; From March 1, the Wednesday session is a single MCR Club workout. Thursday and Friday are easy days, Saturday is the long run, and Sunday is a full rest day.
+     </div>
+     <div>
+      <strong>
+       Runalyze Baseline
+      </strong>
+      &mdash; 2026 volume was approximately 2,800 miles, with a median week around 57 miles, 23 weeks at or above 60 miles, and multiple weeks above 70. Peak planned load remains 76 miles; 80-mile weeks are not required.
+     </div>
+     <div>
+      <strong>
+       Boston Preparation
+      </strong>
+      &mdash; March emphasizes outdoor hills and rolling marathon-pace work, including controlled uphill efforts and downhill form/resilience. Use effort rather than forcing pace on hills.
+     </div>
+     <div>
+      <strong>
+       Long-Run Execution
+      </strong>
+      &mdash; Saturday becomes the primary long-run day from March onward. Selected sessions include controlled marathon-pace blocks; rehearse race fueling regularly.
+     </div>
+     <div>
+      <strong>
+       Pace Anchors
+      </strong>
+      &mdash; Goal MP is approximately 6:43/mi; stated threshold is about 6:07/mi. Pace bands are guides, not targets to force in poor conditions or during fatigue.
+     </div>
+     <div>
+      <strong>
+       Opening Recovery Week
+      </strong>
+      &mdash; Runalyze contains an unusually long 29.1-mile activity on Dec 12. The opening week is now 51 miles after removing the December double; verify that activity entry before interpreting it as normal training.
+     </div>
+     <div>
+      <strong>
+       Recovery Rule
+      </strong>
+      &mdash; If fatigue builds, remove the optional Wednesday afternoon double first, then reduce easy mileage. Do not move missed workouts to another day or force a workout when under-recovered.
+     </div>
+    </div>
+   </div>
+   <div class="foot">
+    Personal training calendar for Chris Olsen &middot; Training plan is a working framework and should be adjusted for recovery, conditions, and day-to-day readiness. Hover over a daily card for the session description. Print or save this page as a PDF from your browser.
+   </div>
+  </div>
+  <script>
+   // ================================================================
+// EDITABLE TRAINING PLAN DATA
+// Edit the values below to update the calendar.
+// Each week has seven day entries in Monday-to-Sunday order.
+// For each day, change: date, name, miles, type, description.
+// Optional Wednesday doubles use the secondSession object.
+// Set miles to null for a rest day. Types: aerobic, recovery, workout,
+// long, mp, hill, double, rest.
+// ================================================================
+const planWeeks = [
+    {
+        "week": 1,
+        "range": "Dec 14 – Dec 20",
+        "phase": "BASE & RE-ENTRY",
+        "badge": "",
+        "days": [
+            {
+                "date": "Dec 14",
+                "name": "Aerobic",
+                "miles": 10,
+                "type": "aerobic",
+                "description": "Aerobic medium-long, relaxed and conversational."
+            },
+            {
+                "date": "Dec 15",
+                "name": "Easy",
+                "miles": 7,
+                "type": "recovery",
+                "description": "Easy aerobic running; optional relaxed strides."
+            },
+            {
+                "date": "Dec 16",
+                "name": "MCR Club",
+                "miles": 8,
+                "type": "workout",
+                "description": "6 × 2 minutes at threshold effort, 2 minutes easy jog. Smooth, not a test."
+            },
+            {
+                "date": "Dec 17",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Rest day."
+            },
+            {
+                "date": "Dec 18",
+                "name": "Recovery",
+                "miles": 6,
+                "type": "recovery",
+                "description": "Very easy recovery running."
+            },
+            {
+                "date": "Dec 19",
+                "name": "Aerobic",
+                "miles": 7,
+                "type": "aerobic",
+                "description": "Easy aerobic running; relaxed strides only if fresh."
+            },
+            {
+                "date": "Dec 20",
+                "name": "Long Run",
+                "miles": 13,
+                "type": "long",
+                "description": "13 miles easy. Recovery-oriented opening long run after the unusual 29.1-mile activity entry."
+            }
+        ]
+    },
+    {
+        "week": 2,
+        "range": "Dec 21 – Dec 27",
+        "phase": "BASE & RE-ENTRY",
+        "badge": "",
+        "days": [
+            {
+                "date": "Dec 21",
+                "name": "Aerobic",
+                "miles": 11,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run."
+            },
+            {
+                "date": "Dec 22",
+                "name": "Easy",
+                "miles": 7,
+                "type": "recovery",
+                "description": "Easy running."
+            },
+            {
+                "date": "Dec 23",
+                "name": "MCR Club",
+                "miles": 8,
+                "type": "workout",
+                "description": "5 × 1 km at threshold effort with 2-minute jog recoveries."
+            },
+            {
+                "date": "Dec 24",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Rest day."
+            },
+            {
+                "date": "Dec 25",
+                "name": "Recovery",
+                "miles": 6,
+                "type": "recovery",
+                "description": "Very easy recovery running."
+            },
+            {
+                "date": "Dec 26",
+                "name": "Aerobic",
+                "miles": 8,
+                "type": "aerobic",
+                "description": "Easy aerobic running."
+            },
+            {
+                "date": "Dec 27",
+                "name": "Long Run",
+                "miles": 18,
+                "type": "long",
+                "description": "18 miles easy; final 3 miles steady only if fully comfortable."
+            }
+        ]
+    },
+    {
+        "week": 3,
+        "range": "Dec 28 – Jan 3",
+        "phase": "BASE & RE-ENTRY",
+        "badge": "",
+        "days": [
+            {
+                "date": "Dec 28",
+                "name": "Aerobic",
+                "miles": 12,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run."
+            },
+            {
+                "date": "Dec 29",
+                "name": "Easy",
+                "miles": 8,
+                "type": "recovery",
+                "description": "Easy aerobic running."
+            },
+            {
+                "date": "Dec 30",
+                "name": "MCR Club",
+                "miles": 9,
+                "type": "workout",
+                "description": "3 × 2 miles at threshold effort with 3-minute jog recoveries."
+            },
+            {
+                "date": "Dec 31",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Rest day."
+            },
+            {
+                "date": "Jan 1",
+                "name": "Recovery",
+                "miles": 6,
+                "type": "recovery",
+                "description": "Recovery effort."
+            },
+            {
+                "date": "Jan 2",
+                "name": "Aerobic",
+                "miles": 8,
+                "type": "aerobic",
+                "description": "Easy aerobic running."
+            },
+            {
+                "date": "Jan 3",
+                "name": "Long Run",
+                "miles": 18,
+                "type": "long",
+                "description": "18 miles aerobic; practice fueling every 30–35 minutes."
+            }
+        ]
+    },
+    {
+        "week": 4,
+        "range": "Jan 4 – Jan 10",
+        "phase": "BASE & RE-ENTRY",
+        "badge": "Cutback",
+        "days": [
+            {
+                "date": "Jan 4",
+                "name": "Aerobic",
+                "miles": 10,
+                "type": "aerobic",
+                "description": "Controlled aerobic run."
+            },
+            {
+                "date": "Jan 5",
+                "name": "Easy",
+                "miles": 7,
+                "type": "recovery",
+                "description": "Easy running."
+            },
+            {
+                "date": "Jan 6",
+                "name": "MCR Club",
+                "miles": 8,
+                "type": "workout",
+                "description": "10 × 400 m at relaxed 5K effort, full easy jog recovery.",
+                "secondSession": {
+                    "name": "Easy Double",
+                    "miles": 4,
+                    "type": "double",
+                    "description": "Easy afternoon double; omit if tired."
+                }
+            },
+            {
+                "date": "Jan 7",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Rest day."
+            },
+            {
+                "date": "Jan 8",
+                "name": "Recovery",
+                "miles": 6,
+                "type": "recovery",
+                "description": "Very easy recovery running."
+            },
+            {
+                "date": "Jan 9",
+                "name": "Easy",
+                "miles": 6,
+                "type": "recovery",
+                "description": "Easy aerobic running."
+            },
+            {
+                "date": "Jan 10",
+                "name": "Long Run",
+                "miles": 17,
+                "type": "long",
+                "description": "17 miles easy. Cutback week; no fast finish."
+            }
+        ]
+    },
+    {
+        "week": 5,
+        "range": "Jan 11 – Jan 17",
+        "phase": "AEROBIC / THRESHOLD BUILD",
+        "badge": "",
+        "days": [
+            {
+                "date": "Jan 11",
+                "name": "Aerobic",
+                "miles": 12,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run."
+            },
+            {
+                "date": "Jan 12",
+                "name": "Easy",
+                "miles": 8,
+                "type": "recovery",
+                "description": "Easy running."
+            },
+            {
+                "date": "Jan 13",
+                "name": "MCR Club",
+                "miles": 9,
+                "type": "workout",
+                "description": "4 × 1 mile at threshold effort with 2-minute jog recoveries.",
+                "secondSession": {
+                    "name": "Easy Double",
+                    "miles": 5,
+                    "type": "double",
+                    "description": "Easy afternoon double, conversational."
+                }
+            },
+            {
+                "date": "Jan 14",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Rest day."
+            },
+            {
+                "date": "Jan 15",
+                "name": "Recovery",
+                "miles": 7,
+                "type": "recovery",
+                "description": "Very easy running."
+            },
+            {
+                "date": "Jan 16",
+                "name": "Aerobic",
+                "miles": 7,
+                "type": "aerobic",
+                "description": "Easy aerobic running."
+            },
+            {
+                "date": "Jan 17",
+                "name": "Long Run",
+                "miles": 20,
+                "type": "long",
+                "description": "20 miles aerobic, mostly easy. Practice fueling; do not race it."
+            }
+        ]
+    },
+    {
+        "week": 6,
+        "range": "Jan 18 – Jan 24",
+        "phase": "AEROBIC / THRESHOLD BUILD",
+        "badge": "",
+        "days": [
+            {
+                "date": "Jan 18",
+                "name": "Aerobic",
+                "miles": 13,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run."
+            },
+            {
+                "date": "Jan 19",
+                "name": "Easy",
+                "miles": 8,
+                "type": "recovery",
+                "description": "Easy running."
+            },
+            {
+                "date": "Jan 20",
+                "name": "MCR Club",
+                "miles": 9,
+                "type": "workout",
+                "description": "6 × 1 km around 10K effort, 2-minute jog recovery; controlled.",
+                "secondSession": {
+                    "name": "Easy Double",
+                    "miles": 5,
+                    "type": "double",
+                    "description": "Easy afternoon double, conversational."
+                }
+            },
+            {
+                "date": "Jan 21",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Rest day."
+            },
+            {
+                "date": "Jan 22",
+                "name": "Recovery",
+                "miles": 7,
+                "type": "recovery",
+                "description": "Recovery effort."
+            },
+            {
+                "date": "Jan 23",
+                "name": "Aerobic",
+                "miles": 8,
+                "type": "aerobic",
+                "description": "Easy aerobic running."
+            },
+            {
+                "date": "Jan 24",
+                "name": "Long + MP",
+                "miles": 21,
+                "type": "mp",
+                "description": "21 miles, including 4 miles at marathon effort late if conditions and legs are good."
+            }
+        ]
+    },
+    {
+        "week": 7,
+        "range": "Jan 25 – Jan 31",
+        "phase": "AEROBIC / THRESHOLD BUILD",
+        "badge": "Cutback",
+        "days": [
+            {
+                "date": "Jan 25",
+                "name": "Aerobic",
+                "miles": 11,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run."
+            },
+            {
+                "date": "Jan 26",
+                "name": "Easy",
+                "miles": 7,
+                "type": "recovery",
+                "description": "Easy running."
+            },
+            {
+                "date": "Jan 27",
+                "name": "MCR Club",
+                "miles": 8,
+                "type": "workout",
+                "description": "20-minute continuous threshold segment, bracketed by easy running.",
+                "secondSession": {
+                    "name": "Easy Double",
+                    "miles": 4,
+                    "type": "double",
+                    "description": "Easy afternoon double, conversational."
+                }
+            },
+            {
+                "date": "Jan 28",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Rest day."
+            },
+            {
+                "date": "Jan 29",
+                "name": "Recovery",
+                "miles": 6,
+                "type": "recovery",
+                "description": "Very easy recovery running."
+            },
+            {
+                "date": "Jan 30",
+                "name": "Aerobic",
+                "miles": 7,
+                "type": "aerobic",
+                "description": "Easy aerobic running."
+            },
+            {
+                "date": "Jan 31",
+                "name": "Long Run",
+                "miles": 19,
+                "type": "long",
+                "description": "19 miles easy. Keep this week deliberately lighter."
+            }
+        ]
+    },
+    {
+        "week": 8,
+        "range": "Feb 1 – Feb 7",
+        "phase": "MARATHON-SPECIFIC BUILD",
+        "badge": "",
+        "days": [
+            {
+                "date": "Feb 1",
+                "name": "Aerobic",
+                "miles": 14,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run."
+            },
+            {
+                "date": "Feb 2",
+                "name": "Easy",
+                "miles": 8,
+                "type": "recovery",
+                "description": "Easy running."
+            },
+            {
+                "date": "Feb 3",
+                "name": "MCR Club",
+                "miles": 9,
+                "type": "workout",
+                "description": "3 × 2 miles at threshold effort with 3-minute jog recovery.",
+                "secondSession": {
+                    "name": "Easy Double",
+                    "miles": 5,
+                    "type": "double",
+                    "description": "Easy afternoon double, conversational."
+                }
+            },
+            {
+                "date": "Feb 4",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Rest day."
+            },
+            {
+                "date": "Feb 5",
+                "name": "Recovery",
+                "miles": 7,
+                "type": "recovery",
+                "description": "Recovery effort."
+            },
+            {
+                "date": "Feb 6",
+                "name": "Aerobic",
+                "miles": 9,
+                "type": "aerobic",
+                "description": "Easy aerobic running."
+            },
+            {
+                "date": "Feb 7",
+                "name": "Long + MP",
+                "miles": 20,
+                "type": "mp",
+                "description": "20 miles with 6 miles at marathon pace, preferably 2 × 3 miles; easy running between."
+            }
+        ]
+    },
+    {
+        "week": 9,
+        "range": "Feb 8 – Feb 14",
+        "phase": "MARATHON-SPECIFIC BUILD",
+        "badge": "Peak",
+        "days": [
+            {
+                "date": "Feb 8",
+                "name": "Aerobic",
+                "miles": 14,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run."
+            },
+            {
+                "date": "Feb 9",
+                "name": "Easy",
+                "miles": 8,
+                "type": "recovery",
+                "description": "Easy running."
+            },
+            {
+                "date": "Feb 10",
+                "name": "MCR Club",
+                "miles": 9,
+                "type": "workout",
+                "description": "5 × 1 mile at 10K-to-threshold effort, 2-minute jog recovery. Controlled.",
+                "secondSession": {
+                    "name": "Easy Double",
+                    "miles": 5,
+                    "type": "double",
+                    "description": "Easy afternoon double, conversational."
+                }
+            },
+            {
+                "date": "Feb 11",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Rest day."
+            },
+            {
+                "date": "Feb 12",
+                "name": "Recovery",
+                "miles": 7,
+                "type": "recovery",
+                "description": "Recovery effort."
+            },
+            {
+                "date": "Feb 13",
+                "name": "Aerobic",
+                "miles": 9,
+                "type": "aerobic",
+                "description": "Easy aerobic running."
+            },
+            {
+                "date": "Feb 14",
+                "name": "Progressive Long",
+                "miles": 22,
+                "type": "long",
+                "description": "22 miles progressive: easy throughout, final 4 miles steady (not faster than MP)."
+            }
+        ]
+    },
+    {
+        "week": 10,
+        "range": "Feb 15 – Feb 21",
+        "phase": "MARATHON-SPECIFIC BUILD",
+        "badge": "Cutback",
+        "days": [
+            {
+                "date": "Feb 15",
+                "name": "Aerobic",
+                "miles": 11,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run."
+            },
+            {
+                "date": "Feb 16",
+                "name": "Easy",
+                "miles": 7,
+                "type": "recovery",
+                "description": "Easy running."
+            },
+            {
+                "date": "Feb 17",
+                "name": "MCR Club",
+                "miles": 8,
+                "type": "workout",
+                "description": "25 minutes at threshold effort, continuous or 2 × 12 minutes.",
+                "secondSession": {
+                    "name": "Easy Double",
+                    "miles": 4,
+                    "type": "double",
+                    "description": "Easy afternoon double; omit if recovery needs it."
+                }
+            },
+            {
+                "date": "Feb 18",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Rest day."
+            },
+            {
+                "date": "Feb 19",
+                "name": "Recovery",
+                "miles": 6,
+                "type": "recovery",
+                "description": "Very easy recovery running."
+            },
+            {
+                "date": "Feb 20",
+                "name": "Aerobic",
+                "miles": 8,
+                "type": "aerobic",
+                "description": "Easy aerobic running."
+            },
+            {
+                "date": "Feb 21",
+                "name": "Long Run",
+                "miles": 20,
+                "type": "long",
+                "description": "20 miles easy. Cutback week; prioritize recovery and fueling."
+            }
+        ]
+    },
+    {
+        "week": 11,
+        "range": "Feb 22 – Feb 28",
+        "phase": "MARATHON-SPECIFIC BUILD",
+        "badge": "Peak",
+        "days": [
+            {
+                "date": "Feb 22",
+                "name": "Aerobic",
+                "miles": 14,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run."
+            },
+            {
+                "date": "Feb 23",
+                "name": "Easy",
+                "miles": 8,
+                "type": "recovery",
+                "description": "Easy running."
+            },
+            {
+                "date": "Feb 24",
+                "name": "MCR Club",
+                "miles": 9,
+                "type": "workout",
+                "description": "2 × 3 miles at threshold effort with 4-minute easy jog recovery.",
+                "secondSession": {
+                    "name": "Easy Double",
+                    "miles": 5,
+                    "type": "double",
+                    "description": "Easy afternoon double, conversational."
+                }
+            },
+            {
+                "date": "Feb 25",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Rest day."
+            },
+            {
+                "date": "Feb 26",
+                "name": "Recovery",
+                "miles": 7,
+                "type": "recovery",
+                "description": "Recovery effort."
+            },
+            {
+                "date": "Feb 27",
+                "name": "Aerobic",
+                "miles": 11,
+                "type": "aerobic",
+                "description": "Easy aerobic running."
+            },
+            {
+                "date": "Feb 28",
+                "name": "Long + MP",
+                "miles": 22,
+                "type": "mp",
+                "description": "22 miles with 8 miles at marathon pace, ideally 2 × 4 miles separated by 1–2 easy miles."
+            }
+        ]
+    },
+    {
+        "week": 12,
+        "range": "Mar 1 – Mar 7",
+        "phase": "PEAK + BOSTON-SPECIFIC WORK",
+        "badge": "",
+        "days": [
+            {
+                "date": "Mar 1",
+                "name": "Aerobic",
+                "miles": 12,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run, relaxed and conversational."
+            },
+            {
+                "date": "Mar 2",
+                "name": "Easy",
+                "miles": 8,
+                "type": "recovery",
+                "description": "Easy aerobic running. Keep this comfortable."
+            },
+            {
+                "date": "Mar 3",
+                "name": "MCR Club",
+                "miles": 10,
+                "type": "workout",
+                "description": "Hill-strength session: controlled uphill repetitions with relaxed form on the descents. Keep effort strong but sustainable."
+            },
+            {
+                "date": "Mar 4",
+                "name": "Easy",
+                "miles": 6,
+                "type": "recovery",
+                "description": "Easy conversational running; keep the effort light after Wednesday club."
+            },
+            {
+                "date": "Mar 5",
+                "name": "Easy",
+                "miles": 8,
+                "type": "recovery",
+                "description": "Easy aerobic running. Stay relaxed ahead of Saturday’s long run."
+            },
+            {
+                "date": "Mar 6",
+                "name": "Long Run",
+                "miles": 22,
+                "type": "mp",
+                "description": "22 miles with 8 miles total at marathon pace, broken into controlled blocks. Practice fueling and do not race the workout."
+            },
+            {
+                "date": "Mar 7",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Full rest day."
+            }
+        ]
+    },
+    {
+        "week": 13,
+        "range": "Mar 8 – Mar 14",
+        "phase": "PEAK + BOSTON-SPECIFIC WORK",
+        "badge": "",
+        "days": [
+            {
+                "date": "Mar 8",
+                "name": "Aerobic",
+                "miles": 12,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run, relaxed and conversational."
+            },
+            {
+                "date": "Mar 9",
+                "name": "Easy",
+                "miles": 8,
+                "type": "recovery",
+                "description": "Easy aerobic running. Keep this comfortable."
+            },
+            {
+                "date": "Mar 10",
+                "name": "MCR Club",
+                "miles": 10,
+                "type": "workout",
+                "description": "3 × 2 miles at threshold effort, or by effort on rolling terrain. Keep the reps controlled."
+            },
+            {
+                "date": "Mar 11",
+                "name": "Easy",
+                "miles": 6,
+                "type": "recovery",
+                "description": "Easy conversational running; keep the effort light after Wednesday club."
+            },
+            {
+                "date": "Mar 12",
+                "name": "Easy",
+                "miles": 7,
+                "type": "recovery",
+                "description": "Easy aerobic running. Stay relaxed ahead of Saturday’s long run."
+            },
+            {
+                "date": "Mar 13",
+                "name": "Long Run",
+                "miles": 20,
+                "type": "mp",
+                "description": "20 miles with 6 miles at marathon pace in the second half. Keep the effort controlled."
+            },
+            {
+                "date": "Mar 14",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Full rest day."
+            }
+        ]
+    },
+    {
+        "week": 14,
+        "range": "Mar 15 – Mar 21",
+        "phase": "PEAK + BOSTON-SPECIFIC WORK",
+        "badge": "Peak",
+        "days": [
+            {
+                "date": "Mar 15",
+                "name": "Aerobic",
+                "miles": 13,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run, relaxed and conversational."
+            },
+            {
+                "date": "Mar 16",
+                "name": "Easy",
+                "miles": 8,
+                "type": "recovery",
+                "description": "Easy aerobic running. Keep this comfortable."
+            },
+            {
+                "date": "Mar 17",
+                "name": "MCR Club",
+                "miles": 11,
+                "type": "workout",
+                "description": "Rolling-route workout: 3 × 2 miles at marathon pace on undulating terrain, easy running between; relaxed strides."
+            },
+            {
+                "date": "Mar 18",
+                "name": "Easy",
+                "miles": 6,
+                "type": "recovery",
+                "description": "Easy conversational running; keep the effort light after Wednesday club."
+            },
+            {
+                "date": "Mar 19",
+                "name": "Easy",
+                "miles": 8,
+                "type": "recovery",
+                "description": "Easy aerobic running. Stay relaxed ahead of Saturday’s long run."
+            },
+            {
+                "date": "Mar 20",
+                "name": "Long Run",
+                "miles": 22,
+                "type": "mp",
+                "description": "22 miles including 10 miles total at marathon pace, split into manageable blocks. Do not race this session."
+            },
+            {
+                "date": "Mar 21",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Full rest day."
+            }
+        ]
+    },
+    {
+        "week": 15,
+        "range": "Mar 22 – Mar 28",
+        "phase": "PEAK + BOSTON-SPECIFIC WORK",
+        "badge": "",
+        "days": [
+            {
+                "date": "Mar 22",
+                "name": "Aerobic",
+                "miles": 13,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run, relaxed and conversational."
+            },
+            {
+                "date": "Mar 23",
+                "name": "Easy",
+                "miles": 8,
+                "type": "recovery",
+                "description": "Easy aerobic running. Keep this comfortable."
+            },
+            {
+                "date": "Mar 24",
+                "name": "MCR Club",
+                "miles": 10,
+                "type": "workout",
+                "description": "2 × 3 miles at marathon pace, then 4 × 1 minute brisk but relaxed."
+            },
+            {
+                "date": "Mar 25",
+                "name": "Easy",
+                "miles": 6,
+                "type": "recovery",
+                "description": "Easy conversational running; keep the effort light after Wednesday club."
+            },
+            {
+                "date": "Mar 26",
+                "name": "Easy",
+                "miles": 7,
+                "type": "recovery",
+                "description": "Easy aerobic running. Stay relaxed ahead of Saturday’s long run."
+            },
+            {
+                "date": "Mar 27",
+                "name": "Long Run",
+                "miles": 20,
+                "type": "mp",
+                "description": "20 miles with 8 miles at marathon pace, preferably 2 × 4 miles."
+            },
+            {
+                "date": "Mar 28",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Full rest day."
+            }
+        ]
+    },
+    {
+        "week": 16,
+        "range": "Mar 29 – Apr 4",
+        "phase": "TAPER",
+        "badge": "Taper",
+        "days": [
+            {
+                "date": "Mar 29",
+                "name": "Aerobic",
+                "miles": 10,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run, relaxed and conversational."
+            },
+            {
+                "date": "Mar 30",
+                "name": "Easy",
+                "miles": 7,
+                "type": "recovery",
+                "description": "Easy aerobic running. Keep this comfortable."
+            },
+            {
+                "date": "Mar 31",
+                "name": "MCR Club",
+                "miles": 9,
+                "type": "workout",
+                "description": "6 × 800 m at 10K effort with 2-minute jog recovery; finish fresh."
+            },
+            {
+                "date": "Apr 1",
+                "name": "Easy",
+                "miles": 5,
+                "type": "recovery",
+                "description": "Easy conversational running; keep the effort light after Wednesday club."
+            },
+            {
+                "date": "Apr 2",
+                "name": "Easy",
+                "miles": 6,
+                "type": "recovery",
+                "description": "Easy aerobic running. Stay relaxed ahead of Saturday’s long run."
+            },
+            {
+                "date": "Apr 3",
+                "name": "Long Run",
+                "miles": 19,
+                "type": "mp",
+                "description": "19 miles with 5 miles at marathon pace. Begin reducing volume."
+            },
+            {
+                "date": "Apr 4",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Full rest day."
+            }
+        ]
+    },
+    {
+        "week": 17,
+        "range": "Apr 5 – Apr 11",
+        "phase": "TAPER",
+        "badge": "Taper",
+        "days": [
+            {
+                "date": "Apr 5",
+                "name": "Aerobic",
+                "miles": 8,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run, relaxed and conversational."
+            },
+            {
+                "date": "Apr 6",
+                "name": "Easy",
+                "miles": 6,
+                "type": "recovery",
+                "description": "Easy aerobic running. Keep this comfortable."
+            },
+            {
+                "date": "Apr 7",
+                "name": "MCR Club",
+                "miles": 8,
+                "type": "workout",
+                "description": "3 × 1 mile at marathon pace with 3-minute easy jog recovery; relaxed."
+            },
+            {
+                "date": "Apr 8",
+                "name": "Easy",
+                "miles": 4,
+                "type": "recovery",
+                "description": "Easy conversational running; keep the effort light after Wednesday club."
+            },
+            {
+                "date": "Apr 9",
+                "name": "Easy",
+                "miles": 5,
+                "type": "recovery",
+                "description": "Easy aerobic running. Stay relaxed ahead of Saturday’s long run."
+            },
+            {
+                "date": "Apr 10",
+                "name": "Long Run",
+                "miles": 11,
+                "type": "long",
+                "description": "11 miles easy with 4 × 20-second strides near the end."
+            },
+            {
+                "date": "Apr 11",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Full rest day."
+            }
+        ]
+    },
+    {
+        "week": 18,
+        "range": "Apr 12 – Apr 18",
+        "phase": "TAPER",
+        "badge": "Taper",
+        "days": [
+            {
+                "date": "Apr 12",
+                "name": "Aerobic",
+                "miles": 6,
+                "type": "aerobic",
+                "description": "Aerobic medium-long run, relaxed and conversational."
+            },
+            {
+                "date": "Apr 13",
+                "name": "Easy",
+                "miles": 5,
+                "type": "recovery",
+                "description": "Easy aerobic running. Keep this comfortable."
+            },
+            {
+                "date": "Apr 14",
+                "name": "MCR Club",
+                "miles": 7,
+                "type": "workout",
+                "description": "6 × 2 minutes at marathon pace with 2 minutes easy; short and comfortable."
+            },
+            {
+                "date": "Apr 15",
+                "name": "Easy",
+                "miles": 3,
+                "type": "recovery",
+                "description": "Easy conversational running; keep the effort light after Wednesday club."
+            },
+            {
+                "date": "Apr 16",
+                "name": "Easy",
+                "miles": 3,
+                "type": "recovery",
+                "description": "Easy aerobic running. Stay relaxed ahead of Saturday’s long run."
+            },
+            {
+                "date": "Apr 17",
+                "name": "Easy",
+                "miles": 4,
+                "type": "recovery",
+                "description": "Short easy run; stay relaxed and fresh for race week."
+            },
+            {
+                "date": "Apr 18",
+                "name": "Rest",
+                "miles": null,
+                "type": "rest",
+                "description": "Full rest day."
+            }
+        ]
+    }
+];
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
+}
+
+function renderSession(session, dateLabel) {
+    const miles = session.miles == null ? '—' : session.miles;
+    const zeroClass = session.miles == null ? ' zero' : '';
+    return `
+        <div class="dc t-${escapeHTML(session.type)}" title="${escapeHTML(session.description)}">
+            <span class="dc-date">${escapeHTML(dateLabel)}</span>
+            <span class="dc-name">${escapeHTML(session.name)}</span>
+            <span class="dc-miles${zeroClass}">${miles}</span>
+        </div>`;
+}
+
+function renderDay(day) {
+    const mainSession = renderSession(day, day.date);
+    if (!day.secondSession) return mainSession;
+    return `
+        <div class="dc-stack">
+            ${mainSession}
+            ${renderSession(day.secondSession, day.date)}
+        </div>`;
+}
+
+function weekMileage(week) {
+    return week.days.reduce((sum, day) => {
+        const first = day.miles ?? 0;
+        const second = day.secondSession?.miles ?? 0;
+        return sum + first + second;
+    }, 0);
+}
+
+function renderWeek(week) {
+    const total = weekMileage(week);
+    const badge = week.badge
+        ? `<span class="wbadge ${week.badge === 'Peak' ? 'b-peak' : week.badge === 'Taper' ? 'b-taper' : 'b-recovery'}">${escapeHTML(week.badge)}</span>`
+        : '';
+    const totalClass = week.badge === 'Peak' ? ' peak' : week.badge === 'Taper' ? ' taper' : week.badge === 'Cutback' ? ' recovery' : '';
+    return `
+        <tr class="week-row">
+            <td class="wmeta">
+                <span class="wnum">W${week.week}</span>
+                <span class="wdate">${escapeHTML(week.range)}</span>
+                ${badge}
+            </td>
+            ${week.days.map(day => `<td>${renderDay(day)}</td>`).join('')}
+            <td class="tot-cell">
+                <div class="tot${totalClass}">
+                    <span class="tot-num">${total}</span>
+                    <span class="tot-lbl">mi</span>
+                </div>
+            </td>
+        </tr>`;
+}
+
+const phaseLabels = {
+    'BASE & RE-ENTRY': 'BASE & RE-ENTRY',
+    'AEROBIC / THRESHOLD BUILD': 'AEROBIC / THRESHOLD BUILD',
+    'MARATHON-SPECIFIC BUILD': 'MARATHON-SPECIFIC BUILD',
+    'PEAK + BOSTON-SPECIFIC WORK': 'PEAK + BOSTON-SPECIFIC WORK',
+    'TAPER': 'TAPER'
+};
+
+const tableBody = document.getElementById('training-plan-body');
+let previousPhase = '';
+let tableRows = '';
+for (const week of planWeeks) {
+    if (week.phase !== previousPhase) {
+        tableRows += `
+<tr class="phase-div"><td colspan="9">— ${escapeHTML(phaseLabels[week.phase] || week.phase)} —</td></tr>`;
+        previousPhase = week.phase;
+    }
+    tableRows += renderWeek(week);
+}
+tableBody.innerHTML = tableRows;
+  </script>
+ </body>
+</html>
